@@ -44,6 +44,7 @@ KEEP_PUBLIC = [
     ".github/workflows/ci.yml",
     "scripts/sync-from-private.py",
     "LICENSE",
+    ".gitattributes",  # keeps GitHub from labeling the repo HTML because of design boards
 ]
 
 PLAIN_GLASS = """@utility glass {

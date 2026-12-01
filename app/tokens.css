@@ -1,0 +1,182 @@
+/*
+ * Path of Souls tokens as a Tailwind theme. Values come from design/tokens.json.
+ * Tailwind's default palette, fonts, radii, shadows and breakpoints are cleared,
+ * so only design-system values exist as utilities.
+ * Spacing uses Tailwind's 4px unit: space-1..9 = 1, 2, 3, 4, 6, 8, 12, 16, 24.
+ */
+@theme static {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-night-900: #04060e;
+  --color-night-800: #0b1030;
+  --color-sky-zenith: #100d2c;
+  --color-sky-high: #1a143e;
+  --color-sky-deep: #0a102c;
+  --color-sky-low: #142e4c;
+  --color-sky-dusk: #62587c;
+  --color-horizon-glow: #dc8856;
+  --color-starlight: #fff4e1;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.82);
+  --color-text-tertiary: rgba(255, 255, 255, 0.64);
+  --color-accent-gold: #ffc83d;
+  --color-accent-blue: #6b8cff;
+  --color-accent-teal: #3fbfa7;
+  --color-map-passed: #3fbfa7;
+  --color-map-passed-pending: #7bedd8;
+  --color-map-failed: #f8cf4d;
+  --color-map-failed-pending: #fadd82;
+  --color-map-empty: rgba(29, 26, 61, 0.92);
+  --color-scrim: rgba(4, 6, 14, 0.62);
+  --color-outline: rgba(255, 255, 255, 0.4);
+
+  --font-*: initial;
+
+  --radius-*: initial;
+  --radius-focus: 6px;
+  --radius-screen: 36px;
+  --radius-phone: 46px;
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --shadow-device: 0 30px 70px rgba(0, 0, 0, 0.6);
+
+  --text-shadow-*: initial;
+  --text-shadow-float: 0 1px 12px rgba(4, 6, 14, 0.85);
+
+  --ease-*: initial;
+  --ease-enter: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-travel: cubic-bezier(0.6, 0, 0.25, 1);
+  --dur-short: 0.3s;
+  --dur-medium: 0.7s;
+  --dur-long: 1.2s;
+
+  --spacing-pair-gap: 136px;
+
+  /* Mobile-first: unprefixed = phone (<= 899px). */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 600px;
+  --breakpoint-compact: 900px;
+  --breakpoint-wide: 1101px;
+  --breakpoint-laptop: 1241px;
+
+  --animate-*: initial;
+  --animate-bob: bob 1.8s ease-in-out infinite;
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(45deg);
+    }
+    50% {
+      transform: translateY(5px) rotate(45deg);
+    }
+  }
+}
+
+/* The font variables are set on <html> by next/font. */
+@theme inline {
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-jost), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+/* Type styles. Phone and compact sizes are applied at the call site. */
+@utility t-hero {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+@utility t-title {
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+@utility t-email {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+@utility t-intro {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+@utility t-wordmark {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: normal; /* board T: inherited normal (design system: see tokens.json) */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+@utility t-button {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: normal; /* board T: inherited normal (design system: see tokens.json) */
+  font-weight: 500;
+}
+@utility t-nav-link {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: normal; /* board T: inherited normal (design system: see tokens.json) */
+  font-weight: 200;
+  letter-spacing: 0.01em;
+}
+@utility t-body-lg {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+@utility t-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+@utility t-small {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+@utility t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: normal; /* board T: inherited normal (design system: see tokens.json) */
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@utility t-stat {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+@utility t-tech {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: normal; /* board T: inherited normal (design system: see tokens.json) */
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+@utility t-cue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: normal; /* board T: inherited normal (design system: see tokens.json) */
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}

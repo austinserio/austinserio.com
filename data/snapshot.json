@@ -1,0 +1,118 @@
+{
+ "policyDataAsOf": "2026-11-19",
+ "summary": {
+  "passed": 45,
+  "pending": 1,
+  "rejected": 35
+ },
+ "states": {
+  "AK": [
+   "passed",
+   7
+  ],
+  "AZ": [
+   "passed",
+   5
+  ],
+  "CA": [
+   "passed",
+   4
+  ],
+  "CO": [
+   "passed",
+   3
+  ],
+  "CT": [
+   "failed",
+   1
+  ],
+  "HI": [
+   "passed",
+   4
+  ],
+  "IA": [
+   "failed",
+   1
+  ],
+  "ID": [
+   "passed",
+   1
+  ],
+  "IL": [
+   "passed",
+   1
+  ],
+  "KS": [
+   "passed",
+   1
+  ],
+  "LA": [
+   "passed",
+   1
+  ],
+  "ME": [
+   "failed",
+   2
+  ],
+  "MI": [
+   "passed",
+   2
+  ],
+  "MN": [
+   "failed",
+   5
+  ],
+  "MT": [
+   "passed",
+   6
+  ],
+  "NC": [
+   "passed",
+   1
+  ],
+  "ND": [
+   "passed",
+   2
+  ],
+  "NE": [
+   "passed",
+   1
+  ],
+  "NJ": [
+   "failed",
+   2
+  ],
+  "NM": [
+   "passed",
+   4
+  ],
+  "NY": [
+   "passed",
+   4
+  ],
+  "OK": [
+   "passed",
+   4
+  ],
+  "OR": [
+   "passedAdditional",
+   3
+  ],
+  "SD": [
+   "passed",
+   1
+  ],
+  "UT": [
+   "passed",
+   2
+  ],
+  "WA": [
+   "passed",
+   5
+  ],
+  "WI": [
+   "passed",
+   3
+  ]
+ }
+}

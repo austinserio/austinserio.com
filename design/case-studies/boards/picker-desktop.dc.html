@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShockTalk — Case studies</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Jost:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#04060E}
+.app{--e1:cubic-bezier(.2,.7,.2,1)}
+.app a{color:inherit}
+.sky{position:absolute;inset:0;background:url(/case-studies/sky-stop-desktop.jpg) 62% 50%/cover no-repeat}
+.p-circle{background:url(/screens/shocktalk-talking-circle.jpg) center/cover no-repeat}
+.p-home{background:url(/screens/shocktalk-home.jpg) center/cover no-repeat}
+.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.eb{margin:0;font-family:'DM Mono', ui-monospace, monospace;font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.ml{font-family:'DM Mono', ui-monospace, monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,0.64)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-family:Outfit,sans-serif;font-weight:600;font-size:16px;color:#FFC83D!important;text-decoration:none}
+.lnk .ar{display:inline-block;margin-left:4px;transition:transform .3s var(--e1)}
+.lnk:hover .ar,.st:hover .ar,.nx:hover .ar{transform:translateX(5px)}
+.bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:'DM Mono', ui-monospace, monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.82)!important;text-decoration:none;transition:color .3s var(--e1)}
+.bk:hover{color:#FFFFFF!important}.bk .ar{transition:transform .3s var(--e1)}.bk:hover .ar{transform:translateX(-4px)}
+.fr{position:relative;transition:transform .7s var(--e1),filter .7s var(--e1)}
+.fade{position:absolute;left:-80px;right:-80px;top:-80px;bottom:0;-webkit-mask-image:linear-gradient(#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(#000 0,#000 72%,transparent 100%)}
+.slot{transition:border-color .7s var(--e1),background .7s var(--e1)}
+.st{text-decoration:none;color:#FFFFFF!important;display:block}
+.st:hover .fr,.nx:hover .fr{transform:translateY(-8px);filter:drop-shadow(0 0 22px rgba(255,200,61,0.35))}
+.st:hover .slot,.nx:hover .slot{border-color:rgba(255,200,61,0.6);background:rgba(255,200,61,0.05)}
+.st:focus-visible,.nx:focus-visible{outline:2px solid #FFFFFF;outline-offset:6px;border-radius:22px}
+.slot{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:16px;border:1px dashed rgba(255,255,255,0.3);background:rgba(255,255,255,0.03);font-family:'DM Mono', ui-monospace, monospace;font-size:12px;line-height:1.5;letter-spacing:.04em;color:rgba(255,255,255,0.64)}
+.hr{height:1px;background:rgba(255,255,255,0.14)}
+.dot a:focus-visible{outline-offset:-10px;border-radius:50%}
+@media (prefers-reduced-motion: reduce){.fr,.ar{transition:none!important}}
+</style>
+<style>
+.row{display:grid;grid-template-columns:56px 1fr 32px;align-items:baseline;padding:26px 0;border-top:1px solid rgba(255,255,255,0.14);text-decoration:none;color:#FFFFFF!important;transition:opacity .5s var(--e1)}
+.row:last-child{border-bottom:1px solid rgba(255,255,255,0.14)}
+.row:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px;border-radius:6px}
+.row .go{justify-self:end;color:#FFC83D;transition:transform .3s var(--e1),opacity .3s var(--e1)}
+.row:hover .go{transform:translateX(5px)}
+.p-events{background:url(/screens/shocktalk-events.jpg) center/cover no-repeat}
+.pair{position:relative;width:424px;height:585px}
+.pair .bp{position:absolute;left:0;top:34px;transform:rotate(-8deg);transform-origin:70% 90%;filter:brightness(0.5) saturate(0.7)}
+.pair .fp{position:absolute;left:150px;top:0;transform:rotate(4deg);transform-origin:30% 90%}
+@media (max-width: 1240px){.pair{width:264px;height:545px}.pair .bp{display:none}.pair .fp{left:0;transform:none}}
+.vis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .7s var(--e1),transform .7s var(--e1)}
+@media (prefers-reduced-motion: reduce){.vis,.row{transition:none}}
+</style>
+</helmet>
+<div class="app" style="position: relative; height: 100vh; min-height: 760px; overflow: hidden; font-family: Jost, system-ui, sans-serif; color: #FFFFFF; background: #04060E">
+  <div class="sky" aria-hidden="true"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 60% 75% at 18% 45%, rgba(4,6,14,0.62), rgba(4,6,14,0) 75%)"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: #04060E; opacity: 0.42; transition: opacity .3s linear"></div>
+  <header style="position: absolute; left: 0; right: 0; top: 0; z-index: 4"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(rgba(4,6,14,0.78), rgba(4,6,14,0)); pointer-events: none"></div><div style="position: relative; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; font-family: Outfit, sans-serif"><a href="JourneyV.dc.html" aria-label="Austin Serio, home" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; letter-spacing: 0.05em; color: #FFFFFF; text-decoration: none"><span style="font-weight: 700; color: #FFC83D">AUSTIN</span><span style="font-weight: 300">SERIO</span></a><nav aria-label="Main" style="display: flex; gap: 4px; font-size: 16px; font-weight: 200; letter-spacing: 0.01em"><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; text-decoration: none">Work</a><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; text-decoration: none">Contact</a></nav></div></header>
+  <main style="position: absolute; inset: 0; z-index: 2; overflow-y: auto">
+    <div style="max-width: 1280px; min-height: 100%; margin: 0 auto; box-sizing: border-box; padding: 104px 88px 64px 40px; display: flex; flex-direction: column">
+      <a class="bk" href="JourneyV.dc.html" style="align-self: flex-start"><span class="ar" aria-hidden="true">←</span>Back to the walk</a>
+      <div style="flex: 1; display: flex; align-items: center; gap: 96px">
+        <div style="flex: 0 1 540px; position: relative">
+          <div aria-hidden="true" style="position: absolute; z-index: -1; left: -120px; right: -120px; top: -100px; bottom: -100px; background: radial-gradient(ellipse 50% 50% at 45% 50%, rgba(4,6,14,0.55), rgba(4,6,14,0) 100%)"></div>
+          <p class="eb" style="color: #FFC83D">ShockTalk · Case studies</p>
+          <h1 style="margin: 16px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 60px; line-height: 1; letter-spacing: -0.035em">ShockTalk</h1>
+          <p style="margin: 20px 0 0; max-width: 460px; font-family: Jost, sans-serif; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.82)">[One line on what the three studies cover.]</p>
+          <nav aria-label="ShockTalk case studies" style="margin-top: 48px"><a class="row" href="FinalStudy.dc.html" onMouseEnter="{{h0}}" onFocus="{{h0}}" style="opacity: {{r0}};"><span style="font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">01</span><span><span style="display: block; font-family: Outfit, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em">Talking circles</span><span style="display: block; margin-top: 8px; font-family: Jost, sans-serif; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,0.82)">[One line: the problem, who it was for, what changed.]</span></span><span class="go" aria-hidden="true" style="font-family: Outfit, sans-serif; font-size: 18px; opacity: {{g0}};">→</span></a><a class="row" href="FinalStudy.dc.html" onMouseEnter="{{h1}}" onFocus="{{h1}}" style="opacity: {{r1}};"><span style="font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">02</span><span><span style="display: block; font-family: Outfit, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em">Finding a provider</span><span style="display: block; margin-top: 8px; font-family: Jost, sans-serif; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,0.82)">[One line: the problem, who it was for, what changed.]</span></span><span class="go" aria-hidden="true" style="font-family: Outfit, sans-serif; font-size: 18px; opacity: {{g1}};">→</span></a><a class="row" href="FinalStudy.dc.html" onMouseEnter="{{h2}}" onFocus="{{h2}}" style="opacity: {{r2}};"><span style="font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">03</span><span><span style="display: block; font-family: Outfit, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em">The rebuild</span><span style="display: block; margin-top: 8px; font-family: Jost, sans-serif; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,0.82)">[One line: the problem, who it was for, what changed.]</span></span><span class="go" aria-hidden="true" style="font-family: Outfit, sans-serif; font-size: 18px; opacity: {{g2}};">→</span></a></nav>
+        </div>
+        <div aria-hidden="true" style="flex: 1 1 0; position: relative; height: 640px"><div class="vis" style="opacity: {{v0}}; transform: translateY({{y0}}px)"><div class="pair"><div class="bp"><div role="img" aria-label="ShockTalk home screen" style="position: relative; width: 264px; height: 545px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 30px 70px rgba(0,0,0,0.6), 0 0 60px -10px rgba(255,200,61,0.25)"></div><div style="position: absolute; left: 11px; top: 11px; width: 242px; height: 523px; border-radius: 36px; overflow: hidden; background: #070a16"><div class="p-home" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 70px; height: 21px; margin-left: -35px; border-radius: 12px; background: #000"></div></div></div></div><div class="fp"><div role="img" aria-label="ShockTalk talking circle screen" style="position: relative; width: 264px; height: 545px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 30px 70px rgba(0,0,0,0.6), 0 0 60px -10px rgba(255,200,61,0.4)"></div><div style="position: absolute; left: 11px; top: 11px; width: 242px; height: 523px; border-radius: 36px; overflow: hidden; background: #070a16"><div class="p-circle" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 70px; height: 21px; margin-left: -35px; border-radius: 12px; background: #000"></div></div></div></div></div></div><div class="vis" style="opacity: {{v1}}; transform: translateY({{y1}}px)"><div class="pair"><div class="bp"><div role="img" aria-label="ShockTalk events screen" style="position: relative; width: 264px; height: 545px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 30px 70px rgba(0,0,0,0.6), 0 0 60px -10px rgba(255,200,61,0.25)"></div><div style="position: absolute; left: 11px; top: 11px; width: 242px; height: 523px; border-radius: 36px; overflow: hidden; background: #070a16"><div class="p-events" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 70px; height: 21px; margin-left: -35px; border-radius: 12px; background: #000"></div></div></div></div><div class="fp"><div role="img" aria-label="ShockTalk home screen" style="position: relative; width: 264px; height: 545px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 30px 70px rgba(0,0,0,0.6), 0 0 60px -10px rgba(255,200,61,0.4)"></div><div style="position: absolute; left: 11px; top: 11px; width: 242px; height: 523px; border-radius: 36px; overflow: hidden; background: #070a16"><div class="p-home" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 70px; height: 21px; margin-left: -35px; border-radius: 12px; background: #000"></div></div></div></div></div></div><div class="vis" style="opacity: {{v2}}; transform: translateY({{y2}}px)"><div class="slot" style="width: 420px; height: 300px; border-radius: 20px">[Architecture diagram<br>before → after]</div></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { a: 0 };
+    this.h = [0, 1, 2].map((j) => () => { if (this.state.a !== j) this.setState({ a: j }); });
+  }
+  renderVals() {
+    const a = this.state.a; const v = {};
+    [0, 1, 2].forEach((j) => { v['h' + j] = this.h[j]; v['r' + j] = j === a ? 1 : 0.5; v['g' + j] = j === a ? 1 : 0; v['v' + j] = j === a ? 1 : 0; v['y' + j] = j === a ? 0 : 14; });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

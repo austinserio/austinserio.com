@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShockTalk — Case studies (phone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Jost:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#04060E}
+.app{--e1:cubic-bezier(.2,.7,.2,1)}
+.app a{color:inherit}
+.sky{position:absolute;inset:0;background:url(/case-studies/sky-stop-phone.jpg) 50% 40%/cover no-repeat}
+.p-circle{background:url(/screens/shocktalk-talking-circle.jpg) center/cover no-repeat}
+.p-home{background:url(/screens/shocktalk-home.jpg) center/cover no-repeat}
+.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.eb{margin:0;font-family:'DM Mono', ui-monospace, monospace;font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.ml{font-family:'DM Mono', ui-monospace, monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,0.64)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-family:Outfit,sans-serif;font-weight:600;font-size:16px;color:#FFC83D!important;text-decoration:none}
+.lnk .ar{display:inline-block;margin-left:4px;transition:transform .3s var(--e1)}
+.lnk:hover .ar,.st:hover .ar,.nx:hover .ar{transform:translateX(5px)}
+.bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:'DM Mono', ui-monospace, monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.82)!important;text-decoration:none;transition:color .3s var(--e1)}
+.bk:hover{color:#FFFFFF!important}.bk .ar{transition:transform .3s var(--e1)}.bk:hover .ar{transform:translateX(-4px)}
+.fr{position:relative;transition:transform .7s var(--e1),filter .7s var(--e1)}
+.fade{position:absolute;left:-80px;right:-80px;top:-80px;bottom:0;-webkit-mask-image:linear-gradient(#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(#000 0,#000 72%,transparent 100%)}
+.slot{transition:border-color .7s var(--e1),background .7s var(--e1)}
+.st{text-decoration:none;color:#FFFFFF!important;display:block}
+.st:hover .fr,.nx:hover .fr{transform:translateY(-8px);filter:drop-shadow(0 0 22px rgba(255,200,61,0.35))}
+.st:hover .slot,.nx:hover .slot{border-color:rgba(255,200,61,0.6);background:rgba(255,200,61,0.05)}
+.st:focus-visible,.nx:focus-visible{outline:2px solid #FFFFFF;outline-offset:6px;border-radius:22px}
+.slot{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:16px;border:1px dashed rgba(255,255,255,0.3);background:rgba(255,255,255,0.03);font-family:'DM Mono', ui-monospace, monospace;font-size:12px;line-height:1.5;letter-spacing:.04em;color:rgba(255,255,255,0.64)}
+.hr{height:1px;background:rgba(255,255,255,0.14)}
+.dot a:focus-visible{outline-offset:-10px;border-radius:50%}
+@media (prefers-reduced-motion: reduce){.fr,.ar{transition:none!important}}
+</style>
+<style>
+.row{display:grid;grid-template-columns:36px 1fr;align-items:baseline;padding:28px 0;border-top:1px solid rgba(255,255,255,0.14);text-decoration:none;color:#FFFFFF!important;transition:opacity .5s var(--e1)}
+.row:last-child{border-bottom:1px solid rgba(255,255,255,0.14)}
+.row:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px;border-radius:6px}
+.row .go{display:none;justify-self:end;color:#FFC83D;transition:transform .3s var(--e1),opacity .3s var(--e1)}
+.row:hover .go{transform:translateX(5px)}
+.p-events{background:url(/screens/shocktalk-events.jpg) center/cover no-repeat}
+.pair{position:relative;width:424px;height:585px}
+.pair .bp{position:absolute;left:0;top:34px;transform:rotate(-8deg);transform-origin:70% 90%;filter:brightness(0.5) saturate(0.7)}
+.pair .fp{position:absolute;left:150px;top:0;transform:rotate(4deg);transform-origin:30% 90%}
+@media (max-width: 1240px){.pair{width:264px;height:545px}.pair .bp{display:none}.pair .fp{left:0;transform:none}}
+.vis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .7s var(--e1),transform .7s var(--e1)}
+@media (prefers-reduced-motion: reduce){.vis,.row{transition:none}}
+</style>
+</helmet>
+<div class="app" style="position: relative; height: 100vh; min-height: 640px; overflow: hidden; font-family: Jost, system-ui, sans-serif; color: #FFFFFF; background: #04060E">
+  <div class="sky" aria-hidden="true"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: #04060E; opacity: 0.5; transition: opacity .3s linear"></div>
+  <header style="position: absolute; left: 0; right: 0; top: 0; z-index: 4"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(rgba(4,6,14,0.78), rgba(4,6,14,0)); pointer-events: none"></div><div style="position: relative; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Outfit, sans-serif"><a href="JourneyV.dc.html" aria-label="Austin Serio, home" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; letter-spacing: 0.05em; color: #FFFFFF; text-decoration: none"><span style="font-weight: 700; color: #FFC83D">AUSTIN</span><span style="font-weight: 300">SERIO</span></a><button type="button" aria-label="Open menu" style="width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; cursor: pointer"><span style="display: block; width: 22px; height: 2px; border-radius: 2px; background: #FFFFFF"></span><span style="display: block; width: 22px; height: 2px; border-radius: 2px; background: #FFFFFF"></span></button></div></header>
+  <main class="sc" style="position: absolute; inset: 0; z-index: 2; overflow-y: auto">
+    <div style="box-sizing: border-box; min-height: 100%; padding: 84px 24px 64px">
+      <a class="bk" href="JourneyV.dc.html"><span class="ar" aria-hidden="true">←</span>Back to the walk</a>
+      <p class="eb" style="margin-top: 24px; color: #FFC83D">ShockTalk · Case studies</p>
+      <h1 style="margin: 14px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 44px; line-height: 1; letter-spacing: -0.035em">ShockTalk</h1>
+      <p style="margin: 16px 0 0; font-family: Jost, sans-serif; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.82)">[One line on what the three studies cover.]</p>
+      <nav aria-label="ShockTalk case studies" style="margin-top: 48px"><a class="row" href="FinalStudyPhone.dc.html" style=""><span style="font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">01</span><span><span style="display: block; font-family: Outfit, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: -0.02em">Talking circles</span><span style="display: block; margin-top: 8px; font-family: Jost, sans-serif; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.82)">[One line: the problem, who it was for, what changed.]</span></span><span class="go" aria-hidden="true" style="font-family: Outfit, sans-serif; font-size: 18px; ">→</span></a><a class="row" href="FinalStudyPhone.dc.html" style=""><span style="font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">02</span><span><span style="display: block; font-family: Outfit, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: -0.02em">Finding a provider</span><span style="display: block; margin-top: 8px; font-family: Jost, sans-serif; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.82)">[One line: the problem, who it was for, what changed.]</span></span><span class="go" aria-hidden="true" style="font-family: Outfit, sans-serif; font-size: 18px; ">→</span></a><a class="row" href="FinalStudyPhone.dc.html" style=""><span style="font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">03</span><span><span style="display: block; font-family: Outfit, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: -0.02em">The rebuild</span><span style="display: block; margin-top: 8px; font-family: Jost, sans-serif; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.82)">[One line: the problem, who it was for, what changed.]</span></span><span class="go" aria-hidden="true" style="font-family: Outfit, sans-serif; font-size: 18px; ">→</span></a></nav>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

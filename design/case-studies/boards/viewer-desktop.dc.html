@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talking circles — ShockTalk case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Jost:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#04060E}
+.app{--e1:cubic-bezier(.2,.7,.2,1)}
+.app a{color:inherit}
+.sky{position:absolute;inset:0;background:url(/case-studies/sky-stop-desktop.jpg) 62% 50%/cover no-repeat}
+.p-circle{background:url(/screens/shocktalk-talking-circle.jpg) center/cover no-repeat}
+.p-home{background:url(/screens/shocktalk-home.jpg) center/cover no-repeat}
+.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.eb{margin:0;font-family:'DM Mono', ui-monospace, monospace;font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.ml{font-family:'DM Mono', ui-monospace, monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,0.64)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-family:Outfit,sans-serif;font-weight:600;font-size:16px;color:#FFC83D!important;text-decoration:none}
+.lnk .ar{display:inline-block;margin-left:4px;transition:transform .3s var(--e1)}
+.lnk:hover .ar,.st:hover .ar,.nx:hover .ar{transform:translateX(5px)}
+.bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:'DM Mono', ui-monospace, monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.82)!important;text-decoration:none;transition:color .3s var(--e1)}
+.bk:hover{color:#FFFFFF!important}.bk .ar{transition:transform .3s var(--e1)}.bk:hover .ar{transform:translateX(-4px)}
+.fr{position:relative;transition:transform .7s var(--e1),filter .7s var(--e1)}
+.fade{position:absolute;left:-80px;right:-80px;top:-80px;bottom:0;-webkit-mask-image:linear-gradient(#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(#000 0,#000 72%,transparent 100%)}
+.slot{transition:border-color .7s var(--e1),background .7s var(--e1)}
+.st{text-decoration:none;color:#FFFFFF!important;display:block}
+.st:hover .fr,.nx:hover .fr{transform:translateY(-8px);filter:drop-shadow(0 0 22px rgba(255,200,61,0.35))}
+.st:hover .slot,.nx:hover .slot{border-color:rgba(255,200,61,0.6);background:rgba(255,200,61,0.05)}
+.st:focus-visible,.nx:focus-visible{outline:2px solid #FFFFFF;outline-offset:6px;border-radius:22px}
+.slot{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:16px;border:1px dashed rgba(255,255,255,0.3);background:rgba(255,255,255,0.03);font-family:'DM Mono', ui-monospace, monospace;font-size:12px;line-height:1.5;letter-spacing:.04em;color:rgba(255,255,255,0.64)}
+.hr{height:1px;background:rgba(255,255,255,0.14)}
+.dot a:focus-visible{outline-offset:-10px;border-radius:50%}
+@media (prefers-reduced-motion: reduce){.fr,.ar{transition:none!important}}
+</style>
+<style>
+.sk-0{background-image:url(/sketches/sk-intake-flow.png)}.sc-0{background-image:url(/sketches/scan-intake-flow.jpg)}
+.sk-1{background-image:url(/sketches/sk-provider-profile.png)}.sc-1{background-image:url(/sketches/scan-provider-profile.jpg)}
+.sk-2{background-image:url(/sketches/sk-category-page.png)}.sc-2{background-image:url(/sketches/scan-category-page.jpg)}
+.sk-3{background-image:url(/sketches/sk-support-staff.png)}.sc-3{background-image:url(/sketches/scan-support-staff.jpg)}
+.sk-4{background-image:url(/sketches/sk-group-page.png)}.sc-4{background-image:url(/sketches/scan-group-page.jpg)}
+.sk{background-repeat:no-repeat;background-position:center;background-size:contain;filter:drop-shadow(0 0 5px rgba(255,244,225,0.35));opacity:.9;transition:opacity .5s var(--e1),transform .7s var(--e1)}
+.skb{display:block;width:100%;border:0;background:none;padding:0;margin:0;cursor:zoom-in;color:inherit;font:inherit;text-align:left}
+.skl .sk{background-position:left center}
+.skb:hover .sk{opacity:1;transform:translateY(-4px)}
+.skb:focus-visible{outline:2px solid #FFFFFF;outline-offset:8px;border-radius:8px}
+.ov{position:absolute;inset:0;z-index:10;align-items:center;justify-content:center;flex-direction:column;gap:20px;background:rgba(4,6,14,0.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.paper{background-repeat:no-repeat;background-position:center;background-size:cover;aspect-ratio:1823/2593;border-radius:4px;box-shadow:0 30px 90px rgba(0,0,0,0.65);transform:rotate(-1.2deg)}
+.xb{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:999px;border:0;cursor:pointer;color:#FFFFFF;font:300 26px/1 Outfit,sans-serif;background:rgba(8,12,28,0.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28)}
+.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.swipe::-webkit-scrollbar{display:none}.swipe>*{scroll-snap-align:start;flex:none}
+@media (prefers-reduced-motion: reduce){.sk{transition:none}}
+</style>
+</helmet>
+<div class="app" style="position: relative; height: 100vh; min-height: 760px; overflow: hidden; font-family: Jost, system-ui, sans-serif; color: #FFFFFF; background: #04060E">
+  <div class="sky" aria-hidden="true"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 60% 75% at 18% 45%, rgba(4,6,14,0.62), rgba(4,6,14,0) 75%)"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: #04060E; opacity: {{dim}}; transition: opacity .3s linear"></div>
+  <header style="position: absolute; left: 0; right: 0; top: 0; z-index: 4"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(rgba(4,6,14,0.78), rgba(4,6,14,0)); pointer-events: none"></div><div style="position: relative; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; font-family: Outfit, sans-serif"><a href="JourneyV.dc.html" aria-label="Austin Serio, home" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; letter-spacing: 0.05em; color: #FFFFFF; text-decoration: none"><span style="font-weight: 700; color: #FFC83D">AUSTIN</span><span style="font-weight: 300">SERIO</span></a><nav aria-label="Main" style="display: flex; gap: 4px; font-size: 16px; font-weight: 200; letter-spacing: 0.01em"><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; text-decoration: none">Work</a><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; text-decoration: none">Contact</a></nav></div></header>
+  <nav class="dot" aria-label="Sections of this case study" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center">
+    <span aria-hidden="true" style="pointer-events: none; position: absolute; left: 50%; top: 22px; bottom: 22px; width: 1px; margin-left: -0.5px; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.38) 0 3px, rgba(255,255,255,0) 3px 9px)"></span>
+    <span aria-hidden="true" style="pointer-events: none; position: absolute; left: 50%; top: 22px; width: 1px; margin-left: -0.5px; height: calc((100% - 44px) * {{pct}} / 100); background: #FFC83D; box-shadow: 0 0 6px #FFC83D; transition: height .7s var(--e1)"></span>
+    <sc-for list="{{dots}}" as="d" hint-placeholder-count="6">
+      <a href="{{d.href}}" aria-label="{{d.label}}" title="{{d.label}}" style="position: relative; z-index: 1; display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; text-decoration: none">
+        <span style="display: block; width: {{d.s}}px; height: {{d.s}}px; border-radius: 50%; background: {{d.c}}; box-shadow: 0 0 {{d.g}}px {{d.c}}; transition: all .7s var(--e1)"></span>
+      </a>
+    </sc-for>
+  </nav>
+  <main class="sc" onScroll="{{onScroll}}" style="position: absolute; inset: 0; z-index: 2; overflow-y: auto; scroll-behavior: smooth">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 88px 0 40px">
+
+      <section id="overview" aria-label="Overview" style="position: relative; min-height: 100vh; box-sizing: border-box; padding: 112px 0 64px; display: flex; flex-direction: column">
+        <a class="bk" href="FinalIndex.dc.html" style="align-self: flex-start"><span class="ar" aria-hidden="true">←</span>All ShockTalk studies</a>
+        <div style="flex: 1; display: flex; align-items: center; gap: 80px; margin-top: 16px">
+          <div style="flex: 0 1 560px">
+            <p class="eb" style="color: #FFC83D">ShockTalk · Case study 01 / 03</p>
+            <h1 style="margin: 16px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 72px; line-height: 1; letter-spacing: -0.04em">Talking circles</h1>
+            <p style="margin: 24px 0 0; max-width: 480px; font-family: Outfit, sans-serif; font-weight: 300; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; color: rgba(255,255,255,0.82)">[One sentence: what this is and why it mattered.]</p>
+            <div style="margin-top: 40px"><dl style="margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14)"><div><dt class="ml">Role</dt><dd style="margin: 8px 0 0; font-family: Jost, sans-serif; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,0.82)">[Design + engineering]</dd></div><div><dt class="ml">Timeline</dt><dd style="margin: 8px 0 0; font-family: Jost, sans-serif; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,0.82)">[2024 – 2025]</dd></div><div><dt class="ml">Team</dt><dd style="margin: 8px 0 0; font-family: Jost, sans-serif; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,0.82)">[# people]</dd></div><div><dt class="ml">Tools</dt><dd style="margin: 8px 0 0; font-family: Jost, sans-serif; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,0.82)">[Figma · React Native]</dd></div></dl></div>
+          </div>
+          <div style="flex: 1 1 0; display: flex; justify-content: center">
+            <div style="position: relative; width: 424px; height: 585px">
+              <div style="position: absolute; left: 0; top: 34px; transform: rotate(-8deg); transform-origin: 70% 90%; filter: brightness(0.5) saturate(0.7)"><div role="img" aria-label="ShockTalk home screen" style="position: relative; width: 264px; height: 545px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 30px 70px rgba(0,0,0,0.6), 0 0 60px -10px rgba(255,200,61,0.25)"></div><div style="position: absolute; left: 11px; top: 11px; width: 242px; height: 523px; border-radius: 36px; overflow: hidden; background: #070a16"><div class="p-home" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 70px; height: 21px; margin-left: -35px; border-radius: 12px; background: #000"></div></div></div></div>
+              <div style="position: absolute; left: 150px; top: 0; transform: rotate(4deg); transform-origin: 30% 90%"><div role="img" aria-label="ShockTalk talking circle screen" style="position: relative; width: 264px; height: 545px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 30px 70px rgba(0,0,0,0.6), 0 0 60px -10px rgba(255,200,61,0.4)"></div><div style="position: absolute; left: 11px; top: 11px; width: 242px; height: 523px; border-radius: 36px; overflow: hidden; background: #070a16"><div class="p-circle" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 70px; height: 21px; margin-left: -35px; border-radius: 12px; background: #000"></div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="outcome" aria-label="Outcome" style="padding: 64px 0 0">
+        <div class="hr"></div>
+        <div style="display: flex; gap: 80px; padding-top: 40px">
+          <p class="eb" style="flex: 0 0 200px; color: rgba(255,255,255,0.64)">Outcome</p>
+          <div style="flex: 1"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px"><div><p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.02em; color: #FFC83D">[00%]</p><p style="margin: 10px 0 0; font-family: Jost, sans-serif; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.82)">[what moved,<br>and for whom]</p></div><div><p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.02em; color: #FFC83D">[00]</p><p style="margin: 10px 0 0; font-family: Jost, sans-serif; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.82)">[a second<br>measure]</p></div><div><p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.02em; color: #FFC83D">[0×]</p><p style="margin: 10px 0 0; font-family: Jost, sans-serif; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.82)">[a third<br>measure]</p></div></div></div>
+        </div>
+      </section>
+
+      <section id="story" aria-label="The story" style="padding: 200px 0 0"><div style="display: flex; align-items: center; gap: 96px; margin-top: 0px; "><div style="flex: 0 0 720px"><div class="slot" style="width: 100%; height: 480px; border-radius: 20px">[Research artifact — interview synthesis,<br>affinity map, or a photo from a session]</div></div><div style="flex: 0 1 380px"><div style="position: relative"><div aria-hidden="true" style="position: absolute; z-index: -1; left: -60px; right: -60px; top: -50px; bottom: -50px; background: radial-gradient(ellipse 50% 50% at 45% 50%, rgba(4,6,14,0.55), rgba(4,6,14,0) 100%)"></div><p class="eb" style="color: #FFC83D">01 — The problem</p><h3 style="margin: 16px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">[What wasn’t working]</h3><p style="margin: 16px 0 0; font-family: Jost, sans-serif; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.82)">[One or two sentences. Let the visual carry the detail; this says what to notice in it.]</p></div></div></div><div style="display: flex; align-items: center; gap: 96px; margin-top: 160px; flex-direction: row-reverse; justify-content: flex-end"><div style="flex: 0 0 720px"><div style="width: 100%; height: 480px; display: flex; align-items: center; justify-content: center; gap: 40px"><div role="img" aria-label="ShockTalk home screen" style="position: relative; width: 196px; height: 405px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 34px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 22px 52px rgba(0,0,0,0.6), 0 0 45px -7px rgba(255,200,61,0.25)"></div><div style="position: absolute; left: 8px; top: 8px; width: 180px; height: 389px; border-radius: 27px; overflow: hidden; background: #070a16"><div class="p-home" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 6px; width: 52px; height: 16px; margin-left: -26px; border-radius: 9px; background: #000"></div></div></div><div role="img" aria-label="ShockTalk talking circle screen" style="position: relative; width: 196px; height: 405px; flex: none;  margin-top: 56px"><div style="position: absolute; inset: 0; border-radius: 34px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 22px 52px rgba(0,0,0,0.6), 0 0 45px -7px rgba(255,200,61,0.4)"></div><div style="position: absolute; left: 8px; top: 8px; width: 180px; height: 389px; border-radius: 27px; overflow: hidden; background: #070a16"><div class="p-circle" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 6px; width: 52px; height: 16px; margin-left: -26px; border-radius: 9px; background: #000"></div></div></div><div role="img" aria-label="" style="position: relative; width: 196px; height: 405px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 34px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 22px 52px rgba(0,0,0,0.6), 0 0 45px -7px rgba(255,200,61,0.25)"></div><div style="position: absolute; left: 8px; top: 8px; width: 180px; height: 389px; border-radius: 27px; overflow: hidden; background: #070a16"><div class="slot" style="position: absolute; inset: 0; border-radius: 27px; border: 0; font-size: 10px">[Screen 3]</div><div aria-hidden="true" style="position: absolute; left: 50%; top: 6px; width: 52px; height: 16px; margin-left: -26px; border-radius: 9px; background: #000"></div></div></div></div></div><div style="flex: 0 1 380px"><div style="position: relative"><div aria-hidden="true" style="position: absolute; z-index: -1; left: -60px; right: -60px; top: -50px; bottom: -50px; background: radial-gradient(ellipse 50% 50% at 45% 50%, rgba(4,6,14,0.55), rgba(4,6,14,0) 100%)"></div><p class="eb" style="color: #FFC83D">02 — The idea</p><h3 style="margin: 16px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">[What we tried instead]</h3><p style="margin: 16px 0 0; font-family: Jost, sans-serif; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.82)">[One or two sentences. Let the visual carry the detail; this says what to notice in it.]</p></div></div></div><div style="display: flex; align-items: center; gap: 96px; margin-top: 160px; "><div style="flex: 0 0 720px"><div class="slot" style="width: 100%; height: 480px; border-radius: 20px">[Flow diagram — joining a circle,<br>step by step]</div></div><div style="flex: 0 1 380px"><div style="position: relative"><div aria-hidden="true" style="position: absolute; z-index: -1; left: -60px; right: -60px; top: -50px; bottom: -50px; background: radial-gradient(ellipse 50% 50% at 45% 50%, rgba(4,6,14,0.55), rgba(4,6,14,0) 100%)"></div><p class="eb" style="color: #FFC83D">03 — How it works</p><h3 style="margin: 16px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">[The flow, end to end]</h3><p style="margin: 16px 0 0; font-family: Jost, sans-serif; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.82)">[One or two sentences. Let the visual carry the detail; this says what to notice in it.]</p></div></div></div></section>
+
+      <section aria-label="Before and after" style="padding: 200px 0 0">
+        <p class="eb" style="color: rgba(255,255,255,0.64)">Before / after</p>
+        <div style="display: flex; gap: 32px; margin-top: 24px">
+          <figure style="flex: 1; margin: 0"><div style="height: 480px; display: flex; justify-content: center; align-items: center"><div class="slot" style="width: 233px; height: 480px; border-radius: 38px">[Before —<br>the old screen]</div></div><figcaption class="ml" style="margin-top: 20px; text-align: center">Before</figcaption></figure>
+          <figure style="flex: 1; margin: 0"><div style="height: 480px; display: flex; justify-content: center; align-items: center"><div role="img" aria-label="ShockTalk talking circle screen, after" style="position: relative; width: 233px; height: 481px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 41px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 26px 62px rgba(0,0,0,0.6), 0 0 53px -9px rgba(255,200,61,0.45)"></div><div style="position: absolute; left: 10px; top: 10px; width: 213px; height: 461px; border-radius: 32px; overflow: hidden; background: #070a16"><div class="p-circle" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 7px; width: 62px; height: 19px; margin-left: -31px; border-radius: 11px; background: #000"></div></div></div></div><figcaption class="ml" style="margin-top: 20px; text-align: center; color: #FFC83D">After</figcaption></figure>
+        </div>
+        <p style="margin: 24px 0 0; max-width: 620px; font-family: Jost, sans-serif; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.82)">[One sentence on what changed between the two.]</p>
+      </section>
+
+      <section id="decisions" aria-label="Key decisions" style="padding: 200px 0 0">
+        <div class="hr"></div>
+        <div style="display: flex; gap: 80px; padding-top: 40px">
+          <p class="eb" style="flex: 0 0 200px; color: rgba(255,255,255,0.64)">Key decisions</p>
+          <ol style="flex: 1; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px"><li style="list-style: none"><p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">01</p><h3 style="margin: 14px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em">[A decision, in five words]</h3><p style="margin: 12px 0 0; font-family: Jost, sans-serif; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">[Why, in one or two sentences. Name the trade-off.]</p></li><li style="list-style: none"><p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">02</p><h3 style="margin: 14px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em">[Another decision]</h3><p style="margin: 12px 0 0; font-family: Jost, sans-serif; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">[Why, in one or two sentences. Name the trade-off.]</p></li><li style="list-style: none"><p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .04em; color: #FFC83D">03</p><h3 style="margin: 14px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em">[A third decision]</h3><p style="margin: 12px 0 0; font-family: Jost, sans-serif; font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.82)">[Why, in one or two sentences. Name the trade-off.]</p></li></ol>
+        </div>
+      </section>
+
+      <section id="process" aria-label="Process" style="padding: 200px 0 0">
+        <div class="hr"></div>
+        <div style="display: flex; gap: 80px; padding-top: 40px">
+          <p class="eb" style="flex: 0 0 200px; color: rgba(255,255,255,0.64)">Process</p>
+          <p style="margin: 0; max-width: 620px; font-family: Outfit, sans-serif; font-weight: 300; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; color: rgba(255,255,255,0.82)">[One line on how the work moved from the notebook into the app.]</p>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 48px; margin-top: 80px">
+          <figure style="margin: 0"><button class="skb" type="button" onClick="{{o4}}" aria-label="Sketch: Group page. Show the original page" style=""><div class="sk sk-4" style="width: 330px; height: 540px"></div></button><figcaption class="ml" style="margin-top: 20px; text-align: center">Sketch · Group page</figcaption></figure>
+          <div aria-hidden="true" style="position: relative; flex: none; width: 160px; height: 10px"><span style="position: absolute; left: 0; right: 10px; top: 50%; height: 1px; background: repeating-linear-gradient(to right, rgba(255,255,255,0.38) 0 3px, rgba(255,255,255,0) 3px 9px)"></span><span style="position: absolute; right: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 10px #FFC83D"></span></div>
+          <figure style="margin: 0"><div role="img" aria-label="Shipped talking circle screen" style="position: relative; width: 264px; height: 545px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 30px 70px rgba(0,0,0,0.6), 0 0 60px -10px rgba(255,200,61,0.45)"></div><div style="position: absolute; left: 11px; top: 11px; width: 242px; height: 523px; border-radius: 36px; overflow: hidden; background: #070a16"><div class="p-circle" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 70px; height: 21px; margin-left: -35px; border-radius: 12px; background: #000"></div></div></div><figcaption class="ml" style="margin-top: 20px; text-align: center; color: #FFC83D">Shipped · Talking circle</figcaption></figure>
+        </div>
+        <div style="position: relative; margin-top: 140px">
+          <p class="ml" style="margin: 0 0 32px">From the notebook · select a page to see the paper</p>
+          <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 384px; height: 1px; background: repeating-linear-gradient(to right, rgba(255,255,255,0.38) 0 3px, rgba(255,255,255,0) 3px 9px)"></span>
+          <ol style="position: relative; margin: 0; padding: 0; display: flex; gap: 48px"><li class="skl" style="list-style: none; flex: 1 1 0; min-width: 0"><button class="skb" type="button" onClick="{{o0}}" aria-label="Sketch: Intake flow. Show the original page" style=""><div class="sk sk-0" style="width: 100%; height: 300px"></div></button><div style="position: relative; height: 24px; margin-top: 24px"><span style="position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 8px #FFC83D"></span></div><p class="ml" style="margin: 6px 0 0; color: rgba(255,255,255,0.82)">01 · Intake flow</p></li><li class="skl" style="list-style: none; flex: 1 1 0; min-width: 0"><button class="skb" type="button" onClick="{{o1}}" aria-label="Sketch: Provider profile notes. Show the original page" style=""><div class="sk sk-1" style="width: 100%; height: 300px"></div></button><div style="position: relative; height: 24px; margin-top: 24px"><span style="position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 8px #FFC83D"></span></div><p class="ml" style="margin: 6px 0 0; color: rgba(255,255,255,0.82)">02 · Provider profile notes</p></li><li class="skl" style="list-style: none; flex: 1 1 0; min-width: 0"><button class="skb" type="button" onClick="{{o2}}" aria-label="Sketch: Category page. Show the original page" style=""><div class="sk sk-2" style="width: 100%; height: 300px"></div></button><div style="position: relative; height: 24px; margin-top: 24px"><span style="position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 8px #FFC83D"></span></div><p class="ml" style="margin: 6px 0 0; color: rgba(255,255,255,0.82)">03 · Category page</p></li><li class="skl" style="list-style: none; flex: 1 1 0; min-width: 0"><button class="skb" type="button" onClick="{{o3}}" aria-label="Sketch: Support staff. Show the original page" style=""><div class="sk sk-3" style="width: 100%; height: 300px"></div></button><div style="position: relative; height: 24px; margin-top: 24px"><span style="position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 8px #FFC83D"></span></div><p class="ml" style="margin: 6px 0 0; color: rgba(255,255,255,0.82)">04 · Support staff</p></li></ol>
+        </div>
+      </section>
+
+      <section id="next" aria-label="What's next" style="padding: 220px 0 120px">
+        <p style="margin: 0; max-width: 860px; font-family: Outfit, sans-serif; font-weight: 300; font-size: 40px; line-height: 1.3; letter-spacing: -0.02em">[The closing line: what changed for the people who use it, in one sentence.]</p>
+        <div class="hr" style="margin-top: 96px"></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 40px">
+          <a class="bk" href="JourneyV.dc.html"><span class="ar" aria-hidden="true">←</span>Back to the walk</a>
+          <a class="nx" href="FinalStudy.dc.html" style="display: flex; align-items: center; gap: 32px; text-decoration: none; color: #FFFFFF">
+            <div style="text-align: right"><p class="ml" style="margin: 0">Next · 02 / 03</p><p style="margin: 10px 0 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.03em">Finding a provider <span class="ar" aria-hidden="true" style="color: #FFC83D">→</span></p></div>
+            <div class="fr" style="flex: none; width: 140px; height: 150px"><div class="fade"><div style="position: absolute; left: 50%; top: 80px; margin-left: -50px"><div role="img" aria-label="" style="position: relative; width: 100px; height: 206px; flex: none;  "><div style="position: absolute; inset: 0; border-radius: 17px; background: linear-gradient(145deg,#353a4c,#0b0d14 38%,#151925 70%,#2a2f40); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.6), 0 11px 27px rgba(0,0,0,0.6), 0 0 23px -4px rgba(255,200,61,0.3)"></div><div style="position: absolute; left: 4px; top: 4px; width: 92px; height: 198px; border-radius: 14px; overflow: hidden; background: #070a16"><div class="p-home" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; left: 50%; top: 3px; width: 27px; height: 8px; margin-left: -13px; border-radius: 5px; background: #000"></div></div></div></div></div></div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="ov" role="dialog" aria-modal="true" aria-label="Original sketch page" onClick="{{close}}" style="display: {{ovD}}">
+    <button class="xb" type="button" aria-label="Close">×</button>
+    <div class="paper sc-0" role="img" aria-label="Original notebook page: Intake flow" style="display: {{p0}}; width: min(calc(76vh * 0.703), 84vw)"></div><div class="paper sc-1" role="img" aria-label="Original notebook page: Provider profile notes" style="display: {{p1}}; width: min(calc(76vh * 0.703), 84vw)"></div><div class="paper sc-2" role="img" aria-label="Original notebook page: Category page" style="display: {{p2}}; width: min(calc(76vh * 0.703), 84vw)"></div><div class="paper sc-3" role="img" aria-label="Original notebook page: Support staff" style="display: {{p3}}; width: min(calc(76vh * 0.703), 84vw)"></div><div class="paper sc-4" role="img" aria-label="Original notebook page: Group page" style="display: {{p4}}; width: min(calc(76vh * 0.703), 84vw)"></div>
+    <p class="ml" style="margin: 0; color: rgba(255,255,255,0.82)">Original page · {{ovCap}}</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0, i: 0, sk: -1 };
+    this.ids = ["overview", "outcome", "story", "decisions", "process", "next"];
+    this.labels = ["Overview", "Outcome", "The story", "Key decisions", "Process", "Next"];
+    this.caps = ["Intake flow", "Provider profile notes", "Category page", "Support staff", "Group page"];
+    this.onScroll = (e) => {
+      const el = e.currentTarget; const m = Math.max(1, el.scrollHeight - el.clientHeight);
+      const p = Math.min(1, el.scrollTop / m);
+      let i = 0;
+      this.ids.forEach((id, j) => { const s = el.querySelector('#' + id); if (s && s.offsetTop - el.clientHeight * 0.45 <= el.scrollTop) i = j; });
+      if (p > 0.985) i = this.ids.length - 1;
+      if (Math.abs(p - this.state.p) > 0.002 || i !== this.state.i) this.setState({ p, i });
+    };
+    this.open = [0, 1, 2, 3, 4].map((j) => () => this.setState({ sk: j }));
+    this.close = () => this.setState({ sk: -1 });
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.sk >= 0) this.close(); };
+  }
+  componentDidMount() { if (typeof window !== 'undefined') window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { if (typeof window !== 'undefined') window.removeEventListener('keydown', this.onKey); }
+  renderVals() {
+    const { p, i, sk } = this.state;
+    const n = this.ids.length;
+    const dots = this.ids.map((id, j) => ({ href: '#' + id, label: this.labels[j], s: j === i ? 10 : 5, g: j === i ? 10 : 0, c: j <= i ? '#FFC83D' : 'rgba(255,255,255,0.5)' }));
+    const v = { onScroll: this.onScroll, dim: (0.2 + Math.min(1, p * 6) * 0.42).toFixed(3), pct: Math.round(i / (n - 1) * 100), bar: (p * 100).toFixed(1), dots,
+      close: this.close, ovD: sk >= 0 ? 'flex' : 'none', ovCap: sk >= 0 ? this.caps[sk] : '' };
+    [0, 1, 2, 3, 4].forEach((j) => { v['o' + j] = this.open[j]; v['p' + j] = sk === j ? 'block' : 'none'; });
+    return v;
+  }
+}
+</script>
+</body>
+</html>
